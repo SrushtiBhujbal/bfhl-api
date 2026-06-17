@@ -7,21 +7,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/bfhl")
 public class BFHLController {
-    @GetMapping("/health")
-public String health() {
-    return "OK";
-}
-@GetMapping("/")
-public String home() {
-    return "BFHL API Working";
-}
 
     @Autowired
     private BFHLService bfhlService;
 
-    @PostMapping
+    @GetMapping("/")
+    public String home() {
+        return "BFHL API Working";
+    }
+
+    @GetMapping("/health")
+    public String health() {
+        return "OK";
+    }
+
+    @PostMapping("/bfhl")
     public ResponseDTO processData(
             @RequestHeader("X-Request-Id") String requestId,
             @RequestBody RequestDTO request) {
